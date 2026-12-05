@@ -76,6 +76,8 @@ const current = links.find((link) => path.startsWith(link.href));
   @media (max-width: 480px) {
     nav {
       gap: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
     .brand span {
       position: absolute;

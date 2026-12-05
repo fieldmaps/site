@@ -1,0 +1,90 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="About"
+  description="What FieldMaps boundaries are, where they come from and how they can be used."
+>
+  <article class="wrap">
+    <h1>About FieldMaps</h1>
+    <p>
+      FieldMaps publishes free boundary maps of the world's countries and their subdivisions. They
+      are made for humanitarian reference maps. Anyone can download and use them.
+    </p>
+
+    <h2>Country boundaries</h2>
+    <p>
+      The borders between countries come from the U.S. Department of State. Its Office of the
+      Geographer maintains the lines. FieldMaps joins them to a coastline to form complete country
+      shapes.
+    </p>
+    <p>
+      There are two coastlines to choose from: the State Department's World Polygons or
+      OpenStreetMap's land polygons. Each comes as country areas, border lines and label points.
+    </p>
+
+    <h2>Subnational boundaries</h2>
+    <p>
+      Below the country level are provinces, districts and smaller units. They cover 292 countries
+      and territories. Each country uses one source picked from OCHA's common operational datasets.
+      Most are published by OCHA. The rest come from national governments and from WFP, FAO, UNHCR
+      and UNICEF.
+    </p>
+    <p>
+      FieldMaps matches the edges of neighbouring sources so borders meet without gaps or overlaps.
+      Each country's outer edge follows the OpenStreetMap version of the country boundaries.
+    </p>
+
+    <h2>Disputed areas</h2>
+    <p>
+      The humanitarian view groups disputed and autonomous areas with a neighbouring area. The
+      disaggregated view keeps them separate. Country boundaries come in both views. Subnational
+      boundaries use the humanitarian view.
+    </p>
+
+    <h2>Licences</h2>
+    <p>
+      Country boundaries built on World Polygons are in the public domain under CC0. Those built on
+      OpenStreetMap use the Open Database License (ODbL). Data combined from both falls under the
+      ODbL.
+    </p>
+    <p>
+      Subnational boundaries use the ODbL. Each country's original source may also ask for credit.
+      The download pages list these credits.
+    </p>
+
+    <h2>Get the data</h2>
+    <ul>
+      <li>
+        <a href="https://source.coop/fieldmaps/international">Country boundaries</a> on Source
+        Cooperative
+      </li>
+      <li>
+        <a href="https://source.coop/fieldmaps/subnational">Subnational boundaries</a> on Source
+        Cooperative
+      </li>
+      <li>
+        <a href="/explore/">Explore</a> compares the boundaries on a map
+      </li>
+    </ul>
+    <p>The Source Cooperative pages cover file formats, download links and technical notes.</p>
+
+    <h2>Credits and contact</h2>
+    <p>
+      Maps that use the country boundaries should credit "U.S. Department of State, FieldMaps".
+      Questions and corrections go to
+      <a href="mailto:fieldmaps@maxmalynowsky.com">fieldmaps@maxmalynowsky.com</a>.
+    </p>
+  </article>
+</Layout>
+
+<style>
+  article {
+    max-width: 44rem;
+    padding-block: 2rem 4rem;
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+</style>

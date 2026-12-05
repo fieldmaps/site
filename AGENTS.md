@@ -4,7 +4,7 @@ Astro 7 static site + Svelte 5 islands (runes), MapLibre GL + PMTiles. Deployed 
 
 ## Routes
 
-- `/`, `/international/`, `/international/methodology/`, `/explore/`, `/subnational/`, `/subnational/methodology/`
+- `/`, `/international/`, `/subnational/`, `/explore/`, `/about/`
 - Legacy paths redirect via `public/_redirects`.
 
 ## Data

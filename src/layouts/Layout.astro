@@ -11,6 +11,7 @@ interface Props {
 const links = [
   { label: "International", href: "/international/" },
   { label: "Subnational", href: "/subnational/" },
+  { label: "About", href: "/about/" },
   { label: "Explore", href: "/explore/" },
 ];
 const path = Astro.url.pathname;
@@ -75,6 +76,12 @@ const current = links.find((link) => path.startsWith(link.href));
   @media (max-width: 480px) {
     nav {
       gap: 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    nav a:not(.brand) {
+      margin-bottom: 0;
     }
     .brand span {
       position: absolute;

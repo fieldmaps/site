@@ -45,6 +45,7 @@ const siteData = {
 export default defineConfig({
   site: "https://fieldmaps.io",
   output: "static",
+  compressHTML: true,
   integrations: [svelte()],
   vite: { plugins: [siteData] },
   fonts: [

@@ -1,72 +1,95 @@
 ---
-import Header from '../components/Header.astro';
-
-const url = 'https://fieldmaps.io/';
-const img = 'https://fieldmaps.io/img/edge-matched-preview.png';
-const title = 'FieldMaps — Humanitarian Maps & Data';
-const description =
-  'Mobile, offline, interactive reference maps & globally aggregated datasets for humanitarian use.';
+import Logo from "../components/Logo.astro";
+import Base from "./Base.astro";
 
 interface Props {
-  pageTitle?: string;
-  frontmatter?: { title: string; active: string };
+  title: string;
+  description?: string;
+  canonical?: boolean;
 }
 
-const { pageTitle, frontmatter } = Astro.props;
-const year = new Date().getFullYear();
+const links = [
+  { label: "International", href: "/international/" },
+  { label: "Subnational", href: "/subnational/" },
+  { label: "About", href: "/about/" },
+  { label: "Explore", href: "/explore/" },
+];
+const path = Astro.url.pathname;
+const current = links.find((link) => path.startsWith(link.href));
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="icon" type="image/png" href="/img/logo-192.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle ?? frontmatter?.title}</title>
-    <meta name="title" content={title} />
-    <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={url} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={img} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={url} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={img} />
-  </head>
-  <body>
-    {frontmatter && <Header active={frontmatter.active} />}
-    <slot name="header" />
-    <slot name="subheader" />
-    <section class="section">
-      <div class="container is-max-widescreen">
-        <div class="content">
-          <slot />
-        </div>
-      </div>
-    </section>
-    <footer class="footer">
-      <div class="content has-text-centered">
-        <p>
-          © 2019-{year}
-          <a href="https://github.com/fieldmaps">Max Malynowsky</a>
-        </p>
-      </div>
-    </footer>
-  </body>
-</html>
+<Base {...Astro.props}>
+  <header class="site-header">
+    <nav class="wrap">
+      <a class="brand" href="/">
+        <Logo size={36} />
+        <span>FieldMaps</span>
+      </a>
+      {links.map((link) => (
+        <a href={link.href} aria-current={link === current ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </header>
+  <main>
+    <slot />
+  </main>
+</Base>
 
-<style is:global>
-  @import 'bulma/css/versions/bulma-no-dark-mode.css';
-
-  .content h1,
-  .content h2 {
-    text-align: center;
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--white);
+    border-bottom: 3px solid var(--paper);
   }
-  .content p:has(img) {
-    text-align: center;
+  nav {
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+    min-height: 4rem;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav a:not(.brand) {
+    display: flex;
+    align-items: center;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+  }
+  nav a[aria-current="page"] {
+    font-weight: 700;
+    border-bottom-color: var(--ink);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  @media (max-width: 480px) {
+    nav {
+      gap: 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    nav a:not(.brand) {
+      margin-bottom: 0;
+    }
+    .brand span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 </style>

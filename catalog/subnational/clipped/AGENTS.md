@@ -1,0 +1,18 @@
+# Clipped to ADM0
+
+Extended polygons clipped to the FieldMaps ADM0 boundary, as published in fieldmaps/subnational. Shown in the Subnational story on fieldmaps.io.
+
+## Data access
+
+- GeoParquet: `https://data.source.coop/fieldmaps/site/subnational/clipped/clipped.parquet`
+- PMTiles: `https://data.source.coop/fieldmaps/site/subnational/clipped/clipped.pmtiles`, layer `clipped`
+- Columns: `iso3` (VARCHAR), `geom` (geometry, `OGC:CRS84`)
+
+```sql
+LOAD spatial;
+SELECT * FROM 'https://data.source.coop/fieldmaps/site/subnational/clipped/clipped.parquet' WHERE iso3 = 'NIC' LIMIT 10;
+```
+
+## License
+
+ODbL-1.0. Attribution: © OpenStreetMap contributors, U.S. Department of State, GADM, OCHA FISS, Tanzania NBS, OCHA ROSA, IEBC, OCHA ROSEA, FieldMaps.

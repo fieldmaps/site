@@ -1,0 +1,172 @@
+{
+  "type": "Catalog",
+  "id": "compare",
+  "stac_version": "1.1.0",
+  "title": "Boundary comparison",
+  "description": "Global ADM0 boundary datasets (polygons, lines and polygons extended over water), with every source column kept, shown side by side on the boundary comparison page. Licenses are set per collection.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "child",
+      "href": "./wp-polygons/collection.json",
+      "type": "application/json",
+      "title": "US State Department World Polygons"
+    },
+    {
+      "rel": "child",
+      "href": "./cgaz-lines/collection.json",
+      "type": "application/json",
+      "title": "geoBoundaries CGAZ lines"
+    },
+    {
+      "rel": "child",
+      "href": "./cgaz-polygons/collection.json",
+      "type": "application/json",
+      "title": "geoBoundaries CGAZ"
+    },
+    {
+      "rel": "child",
+      "href": "./cgaz-voronoi/collection.json",
+      "type": "application/json",
+      "title": "geoBoundaries CGAZ Voronoi"
+    },
+    {
+      "rel": "child",
+      "href": "./gaul-lines/collection.json",
+      "type": "application/json",
+      "title": "FAO GAUL 2025 lines"
+    },
+    {
+      "rel": "child",
+      "href": "./gaul-polygons/collection.json",
+      "type": "application/json",
+      "title": "FAO GAUL 2025"
+    },
+    {
+      "rel": "child",
+      "href": "./gaul-voronoi/collection.json",
+      "type": "application/json",
+      "title": "FAO GAUL 2025 Voronoi"
+    },
+    {
+      "rel": "child",
+      "href": "./ne-lines/collection.json",
+      "type": "application/json",
+      "title": "Natural Earth lines"
+    },
+    {
+      "rel": "child",
+      "href": "./ne-polygons/collection.json",
+      "type": "application/json",
+      "title": "Natural Earth"
+    },
+    {
+      "rel": "child",
+      "href": "./ne-voronoi/collection.json",
+      "type": "application/json",
+      "title": "Natural Earth Voronoi"
+    },
+    {
+      "rel": "child",
+      "href": "./overture-lines/collection.json",
+      "type": "application/json",
+      "title": "Overture Maps Divisions lines"
+    },
+    {
+      "rel": "child",
+      "href": "./overture-polygons/collection.json",
+      "type": "application/json",
+      "title": "Overture Maps Divisions"
+    },
+    {
+      "rel": "child",
+      "href": "./overture-voronoi/collection.json",
+      "type": "application/json",
+      "title": "Overture Maps Divisions Voronoi"
+    },
+    {
+      "rel": "child",
+      "href": "./wb-lines/collection.json",
+      "type": "application/json",
+      "title": "World Bank Official Boundaries lines"
+    },
+    {
+      "rel": "child",
+      "href": "./wb-polygons/collection.json",
+      "type": "application/json",
+      "title": "World Bank Official Boundaries"
+    },
+    {
+      "rel": "child",
+      "href": "./wb-voronoi/collection.json",
+      "type": "application/json",
+      "title": "World Bank Official Boundaries Voronoi"
+    },
+    {
+      "rel": "child",
+      "href": "./wp-lines/collection.json",
+      "type": "application/json",
+      "title": "US State Department lines"
+    },
+    {
+      "rel": "child",
+      "href": "./wp-voronoi/collection.json",
+      "type": "application/json",
+      "title": "US State Department Voronoi"
+    },
+    {
+      "rel": "child",
+      "href": "./gadm-lines/collection.json",
+      "type": "application/json",
+      "title": "GADM 4.1 lines"
+    },
+    {
+      "rel": "child",
+      "href": "./gadm-polygons/collection.json",
+      "type": "application/json",
+      "title": "GADM 4.1"
+    },
+    {
+      "rel": "child",
+      "href": "./gadm-voronoi/collection.json",
+      "type": "application/json",
+      "title": "GADM 4.1 Voronoi"
+    },
+    {
+      "rel": "child",
+      "href": "./fieldmaps-voronoi/collection.json",
+      "type": "application/json",
+      "title": "FieldMaps Voronoi"
+    },
+    {
+      "rel": "child",
+      "href": "./attributes/collection.json",
+      "type": "application/json",
+      "title": "Boundary comparison attributes"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    }
+  ],
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+  ]
+}

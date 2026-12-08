@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const year = new Date().getFullYear();
 ---
 
 <Layout
@@ -9,73 +11,76 @@ import Layout from "../layouts/Layout.astro";
   <article class="wrap">
     <h1>About FieldMaps</h1>
     <p>
-      FieldMaps publishes free boundary maps of the world's countries and their subdivisions. They
-      are made for humanitarian reference maps. Anyone can download and use them.
+      FieldMaps publishes free boundary data for every country and its subdivisions. It is made for
+      humanitarian mapping, but anyone can download and use it.
     </p>
 
-    <h2>Country boundaries</h2>
+    <h2>International boundaries</h2>
     <p>
-      The borders between countries come from the U.S. Department of State. Its Office of the
-      Geographer maintains the lines. FieldMaps joins them to a coastline to form complete country
-      shapes.
+      Country borders come from the Office of the Geographer at the U.S. Department of State. Where
+      U.S. foreign policy differs from how the{" "}
+      <a href="https://www.un.org/geospatial/en/mapsgeo">UN shows a border</a>, the UN version is
+      used instead. The lines are then joined to a coastline to build complete country shapes, and
+      FieldMaps maintains the finished layer itself.
     </p>
     <p>
-      There are two coastlines to choose from: the State Department's World Polygons or
-      OpenStreetMap's land polygons. Each comes as country areas, border lines and label points.
+      The coastline comes in two versions that trade detail against licence. The Department of
+      State's <a href="https://geodata.state.gov">World Polygons</a> are in the public domain under{" "}
+      <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, which makes them the
+      freest to use, but their coastline is less detailed. OpenStreetMap's{" "}
+      <a href="https://osmdata.openstreetmap.de/data/land-polygons.html">land polygons</a> are more
+      detailed and use the{" "}
+      <a href="https://opendatacommons.org/licenses/odbl/">Open Database License</a> (ODbL), a
+      share-alike licence.
     </p>
 
     <h2>Subnational boundaries</h2>
     <p>
-      Below the country level are provinces, districts and smaller units. They cover 224 of 292
-      countries and territories. Each of these uses one source picked by OCHA's COD-AB site. About
-      half are published by OCHA. The rest come from national governments and from WFP, FAO, UNHCR
-      and UNICEF. The other 68 show the country shape at every level.
+      Below the country level are provinces, districts and smaller units, which come from each
+      country's{" "}
+      <a href="https://cod.unocha.org">Common Operational Dataset for Administrative Boundaries</a>{" "}
+      (COD-AB). UN agencies including <a href="https://www.unocha.org">OCHA</a>,{" "}
+      <a href="https://www.wfp.org">WFP</a>, <a href="https://www.unicef.org">UNICEF</a>,{" "}
+      <a href="https://www.unhcr.org">UNHCR</a>, <a href="https://www.iom.int">IOM</a> and{" "}
+      <a href="https://www.fao.org">FAO</a> manage the COD-AB together under the{" "}
+      <a href="https://www.un.org/un80-initiative/en">UN80 Initiative</a> and harmonise each dataset
+      from many original sources. Dependent territories without a COD-AB appear as one undivided
+      area.
     </p>
     <p>
-      FieldMaps matches the edges of neighbouring sources so borders meet without gaps or overlaps.
-      Each country's outer edge follows the OpenStreetMap version of the country boundaries.
+      These agencies govern the boundaries. FieldMaps picks up each new COD-AB release and changes
+      it only at the edges, where OCHA's open-source{" "}
+      <a href="https://github.com/OCHA-DAP/topo-tools">topo-tools</a> matches neighbouring countries
+      so their borders meet without gaps or overlaps and each country's outer edge follows the{" "}
+      <a href="https://www.openstreetmap.org">OpenStreetMap</a> version of the international
+      boundaries. The result is published under the ODbL.
     </p>
 
     <h2>Disputed areas</h2>
     <p>
-      The humanitarian view groups disputed and autonomous areas with a neighbouring area. The
-      disaggregated view keeps them separate. Country boundaries come in both views. Subnational
-      boundaries use the humanitarian view.
+      Some areas are disputed, autonomous or very small, so they come in two views. The humanitarian
+      view is ready to use and merges these areas the way UN maps show them. The disaggregated view
+      keeps every area as a separate piece, so users can merge them to match whatever worldview
+      their maps need. International boundaries come in both views, while subnational boundaries use
+      the humanitarian view only.
     </p>
-
-    <h2>Licences</h2>
-    <p>
-      Country boundaries built on World Polygons are in the public domain under CC0. Those built on
-      OpenStreetMap use the Open Database License (ODbL). Data combined from both falls under the
-      ODbL.
-    </p>
-    <p>
-      Subnational boundaries use the ODbL. Each country's original source may also ask for credit.
-      The download pages list these credits.
-    </p>
-
-    <h2>Get the data</h2>
-    <ul>
-      <li>
-        <a href="https://source.coop/fieldmaps/international">Country boundaries</a> on Source
-        Cooperative
-      </li>
-      <li>
-        <a href="https://source.coop/fieldmaps/subnational">Subnational boundaries</a> on Source
-        Cooperative
-      </li>
-      <li>
-        <a href="/explore/">Explore</a> compares the boundaries on a map
-      </li>
-    </ul>
-    <p>The Source Cooperative pages cover file formats, download links and technical notes.</p>
 
     <h2>Credits and contact</h2>
     <p>
-      Maps that use the country boundaries should credit "U.S. Department of State, FieldMaps".
-      Questions and corrections go to
-      <a href="mailto:fieldmaps@maxmalynowsky.com">fieldmaps@maxmalynowsky.com</a>.
+      Maps that use the World Polygons version should credit "U.S. Department of State, FieldMaps".
+      Maps that use the OpenStreetMap version or any subnational boundaries should credit "©
+      OpenStreetMap contributors, U.S. Department of State, FieldMaps". Subnational maps should also
+      credit each country's source, listed on the{" "}
+      <a href="https://source.coop/fieldmaps/subnational">download pages</a>.
     </p>
+    <p>
+      Report problems on GitHub for the
+      <a href="https://github.com/fieldmaps/international/issues">international</a> or
+      <a href="https://github.com/fieldmaps/subnational/issues">subnational</a> boundaries.
+    </p>
+    <footer>
+      By <a href="https://www.linkedin.com/in/maxym-malynowsky/">Maxym Malynowsky</a> · 2019-{year}
+    </footer>
   </article>
 </Layout>
 
@@ -86,5 +91,13 @@ import Layout from "../layouts/Layout.astro";
   }
   h2 {
     margin-top: 2.5rem;
+  }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--paper);
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
   }
 </style>

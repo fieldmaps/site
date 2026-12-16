@@ -46,10 +46,7 @@ const year = new Date().getFullYear();
           <td>
             <a href="https://doi.org/10.5281/zenodo.17092775">S2Coast-2023</a>
           </td>
-          <td>
-            10 metres, from 2023 Sentinel-2 satellite images, with World Polygons filling gaps such
-            as Antarctica
-          </td>
+          <td>10 metres, from 2023 Sentinel-2 images</td>
           <td>
             <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, credit required
           </td>
@@ -66,6 +63,7 @@ const year = new Date().getFullYear();
         </tr>
       </tbody>
     </table>
+    <p>World Polygons fill the gaps in S2Coast-2023, such as Antarctica.</p>
 
     <h2>Subnational boundaries</h2>
     <p>
@@ -136,6 +134,9 @@ const year = new Date().getFullYear();
     border-bottom: 1px solid var(--paper);
     text-align: left;
     vertical-align: top;
+  }
+  thead th {
+    border-bottom: 2px solid var(--ink-soft);
   }
   footer {
     margin-top: 3rem;

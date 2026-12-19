@@ -109,7 +109,11 @@
             type: "symbol",
             source: "labels",
             "source-layer": "adm0_points",
-            filter: ["==", ["get", "status_nm"], "State"],
+            filter: [
+              "all",
+              ["==", ["get", "status_nm"], "State"],
+              ["==", ["coalesce", ["get", "label_cd"], 1], 1],
+            ],
             layout: {
               "text-field": ["get", "adm0_name"],
               "text-font": ["public-sans-semibold"],
